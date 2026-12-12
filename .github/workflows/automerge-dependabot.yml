@@ -1,7 +1,11 @@
 name: Auto-Merge Dependabot PRs
 
 on:
-  pull_request_target:
+  # Normally pull_request gets a GITHUB_TOKEN with read access only.
+  # But workflows run for PRs created by dependabot get write access anyway,
+  # so the less secure 'pull_request_target' trigger is not required.
+  # (GitHub blocks pull_request_target on public repositories by default since 2026-11-02.)
+  pull_request:
     types: [opened, synchronize, reopened]
 
 jobs:
